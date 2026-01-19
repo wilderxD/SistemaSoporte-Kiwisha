@@ -1,0 +1,1 @@
+Usar Conventional Commits, crear ramas desde develop.
