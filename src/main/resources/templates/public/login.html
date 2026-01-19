@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<head>
+    <title>Iniciar sesión - Achisway</title>
+</head>
+<body>
+
+<main layout:fragment="content">
+    <div class="flex flex-1 items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+        <div class="w-full max-w-md">
+                    <h2 class="text-[#1c140d] tracking-light text-[28px] font-bold leading-tight text-center pb-6">
+                        Iniciar sesión
+                    </h2>
+                    
+                    <!-- Mensajes de error/éxito -->
+                    <div th:if="${error}" class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
+                        <span class="block sm:inline" th:text="${error}">Error de credenciales</span>
+                    </div>
+                    
+                    <div th:if="${message}" class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                        <span class="block sm:inline" th:text="${message}">Mensaje de éxito</span>
+                    </div>
+                    
+                    <!-- Formulario de login -->
+                    <form th:action="@{/login}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                        <div class="py-3">
+                            <label class="flex flex-col">
+                                <input
+                                    id="email"
+                                    name="email"
+                                    type="email"
+                                    required
+                                    placeholder="Email"
+                                    class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#1c140d] focus:outline-0 focus:ring-0 border-none bg-[#f4ede6] focus:border-none h-14 placeholder:text-[#9e7347] p-4 text-base font-normal leading-normal"
+                                />
+                            </label>
+                        </div>
+                        <div class="py-3">
+                            <label class="flex flex-col">
+                                <input
+                                    id="password"
+                                    name="password"
+                                    type="password"
+                                    required
+                                    placeholder="Contraseña"
+                                    class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#1c140d] focus:outline-0 focus:ring-0 border-none bg-[#f4ede6] focus:border-none h-14 placeholder:text-[#9e7347] p-4 text-base font-normal leading-normal"
+                                />
+                            </label>
+                        </div>
+                        
+                        <div class="flex py-3">
+                            <button
+                                type="submit"
+                                class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#f98006] text-[#1c140d] text-sm font-bold leading-normal tracking-[0.015em] hover:bg-[#e07305]">
+                                <span class="truncate">Iniciar sesión</span>
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <p class="text-[#9e7347] text-sm font-normal leading-normal pt-2 text-center underline cursor-pointer">
+                        ¿Olvidaste tu contraseña?
+                    </p>
+
+                    <div class="text-center mt-3">
+                        <a th:href="@{/registro}" class="text-sm text-[#9e7347] hover:text-[#1c140d] underline">
+                            ¿No tienes cuenta? Regístrate
+                        </a>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a th:href="@{/}" class="text-sm text-[#9e7347] hover:text-[#1c140d] underline">
+                            Volver al inicio
+                        </a>
+                    </div>
+                    
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
